@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>María Victoria Vivas Gutiérrez</title>
   <meta name="description" content="Data scientist working on AI evaluation, science and innovation measurement, and AI policy. Master's student at École Polytechnique.">
-  <meta name="theme-color" content="#fbf8f3">
+  <meta name="theme-color" content="#0e0e0e">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -13,40 +13,40 @@
     // Apply the saved theme before the page paints, to avoid a flash.
     (function () {
       try {
-        var saved = localStorage.getItem('theme');
-        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-        if (saved === 'dark' || (!saved && prefersDark)) document.documentElement.setAttribute('data-theme', 'dark');
+        if (localStorage.getItem('theme') === 'light') document.documentElement.setAttribute('data-theme', 'light');
       } catch (e) {}
     })();
   </script>
   <style>
+    /* Dark is the default look. Light mode is available from the toggle. */
     :root {
-      --bg: #fbf8f3;
-      --bg-glass: rgba(251, 248, 243, 0.9);
-      --surface: #ffffff;
-      --text: #2b2926;
-      --heading: #1c1a17;
-      --muted: #75706a;
-      --border: #e7e1d6;
-      --accent: #1f6570;
-      --accent-hover: #164c55;
-      --accent-soft: #dcecec;
-      --on-accent: #ffffff;
+      --bg: #0e0e0e;
+      --bg-glass: rgba(14, 14, 14, 0.88);
+      --surface: #171717;
+      --text: #e8e6e3;
+      --heading: #ffffff;
+      --muted: #9b9893;
+      --border: #262626;
+      /* Accent colour: change these three lines to recolour the whole site */
+      --accent: #c9a7f5;
+      --accent-hover: #ddc6fb;
+      --accent-soft: rgba(201, 167, 245, 0.14);
+      --on-accent: #0e0e0e;
       --serif: "Fraunces", "Source Serif 4", Georgia, serif;
       --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
-    html[data-theme="dark"] {
-      --bg: #161817;
-      --bg-glass: rgba(22, 24, 23, 0.9);
-      --surface: #1f2221;
-      --text: #e3e1dc;
-      --heading: #f3f1ec;
-      --muted: #a09d96;
-      --border: #333836;
-      --accent: #6fb7be;
-      --accent-hover: #93ccd1;
-      --accent-soft: rgba(111, 183, 190, 0.16);
-      --on-accent: #161817;
+    html[data-theme="light"] {
+      --bg: #faf9f7;
+      --bg-glass: rgba(250, 249, 247, 0.9);
+      --surface: #ffffff;
+      --text: #2b2926;
+      --heading: #161514;
+      --muted: #74706a;
+      --border: #e6e2db;
+      --accent: #7b4fc0;
+      --accent-hover: #613c9c;
+      --accent-soft: #efe6fb;
+      --on-accent: #ffffff;
     }
 
     * { box-sizing: border-box; }
@@ -90,8 +90,8 @@
     .theme-toggle:hover { color: var(--heading); }
     .theme-toggle svg { width: 18px; height: 18px; }
     .icon-moon { display: none; }
-    html[data-theme="dark"] .icon-sun { display: none; }
-    html[data-theme="dark"] .icon-moon { display: inline; }
+    html[data-theme="light"] .icon-sun { display: none; }
+    html[data-theme="light"] .icon-moon { display: inline; }
 
     /* Layout */
     .page {
@@ -107,6 +107,7 @@
     .portrait .initials { font-family: var(--serif); font-size: 3.2rem; color: var(--accent); }
     .sidebar h1 { font-size: 1.5rem; line-height: 1.2; margin-top: 22px; }
     .tagline { color: var(--muted); font-size: 0.9rem; margin: 6px 0 0; }
+    .route { font-family: var(--serif); font-style: italic; color: var(--accent); font-size: 0.92rem; margin: 10px 0 0; }
     .facts { list-style: none; margin: 22px 0 0; padding: 0; }
     .facts li { border-top: 1px solid var(--border); padding: 14px 0; }
     .facts .label {
@@ -129,7 +130,7 @@
     main { min-width: 0; }
     .lead {
       font-family: var(--serif); font-weight: 600; color: var(--heading);
-      font-size: 1.65rem; line-height: 1.32; margin: 0 0 22px; letter-spacing: -0.005em;
+      font-size: 1.75rem; line-height: 1.3; margin: 0 0 24px; letter-spacing: -0.01em;
     }
     .lead a { color: var(--accent); }
     .prose p { margin: 0 0 16px; color: var(--text); }
@@ -230,6 +231,8 @@
       </div>
       <h1>María Victoria Vivas&nbsp;Gutiérrez</h1>
       <p class="tagline">Data scientist · AI &amp; science policy · Paris</p>
+      <!-- Personal touch: delete this line if you prefer -->
+      <p class="route">Extremadura → Madrid → Lille → Paris</p>
 
       <ul class="facts">
         <li>
@@ -364,10 +367,10 @@
     (function () {
       var btn = document.getElementById('themeToggle');
       btn.addEventListener('click', function () {
-        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
-        if (dark) document.documentElement.removeAttribute('data-theme');
-        else document.documentElement.setAttribute('data-theme', 'dark');
-        try { localStorage.setItem('theme', dark ? 'light' : 'dark'); } catch (e) {}
+        var light = document.documentElement.getAttribute('data-theme') === 'light';
+        if (light) document.documentElement.removeAttribute('data-theme');
+        else document.documentElement.setAttribute('data-theme', 'light');
+        try { localStorage.setItem('theme', light ? 'dark' : 'light'); } catch (e) {}
       });
     })();
   </script>
