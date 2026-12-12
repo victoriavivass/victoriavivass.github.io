@@ -145,6 +145,8 @@
       font-family: var(--sans); font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase;
       color: var(--muted); font-weight: 600; margin: 0 0 8px;
     }
+    .subhead { font-size: 1.15rem; margin: 26px 0 2px; }
+    .eyebrow + .subhead { margin-top: 10px; }
     .list { list-style: none; margin: 0; padding: 0; }
     .list li {
       display: grid; grid-template-columns: 1fr auto; gap: 4px 24px;
@@ -232,7 +234,7 @@
       <h1>María Victoria Vivas&nbsp;Gutiérrez</h1>
       <p class="tagline">Data science · Econometrics</p>
       <!-- Personal touch: delete this line if you prefer -->
-      <p class="route">Extremadura → Madrid → Lille → Paris</p>
+      <p class="route">Cáceres, Extremadura → Madrid → Paris</p>
 
       <ul class="facts">
         <li>
@@ -270,9 +272,7 @@
         <div class="prose">
           <p>I'm now based in Paris after studying my bachelor's in Madrid, but I come from Cáceres, a small city in Extremadura, in south-western Spain. I invite you all to visit: amazing people and amazing food!</p>
 
-          <p>While studying Political Science at <a href="https://www.uc3m.es/">Universidad Carlos III de Madrid</a>, I realised that the parts I enjoyed most were the ones closest to statistics and data science, and the political economy side of my degree, where I explored models of economic voting and accountability. I turned this interest into my first research project: my bachelor's thesis (see below). I also took a minor in Data Science and Engineering alongside my degree, where I met many inspiring friends who now work in tech.</p>
-
-          <p>That decision opened a lot of doors in academia. As an undergraduate I worked in two research teams: first at the Spanish National Research Council (CSIC), under the supervision of <a href="https://ipp.csic.es/en/personal/raul-lopez-perez">Raúl López-Pérez</a>, on a behavioural economics paper about how memory and limited attention shape the information we use to decide; and then at <a href="https://genpol.es/">GENPOL</a>, a research team exploring the origins of gender-based political inequalities, thanks to a Spanish Ministry of Education research grant. That was my first experience of academia, and when I first started wondering how to bridge academic research with industry and policymakers.</p>
+          <p>At <a href="https://www.uc3m.es/">Universidad Carlos III de Madrid</a>, I studied a bachelor's in Political Science, where much of my work leaned towards political economy (see my bachelor's thesis below), alongside a minor in Data Science and Engineering. As an undergraduate, I also joined two research teams: the Spanish National Research Council (CSIC), working with <a href="https://ipp.csic.es/en/personal/raul-lopez-perez">Raúl López-Pérez</a> on a behavioural economics paper about how memory and limited attention shape the information we use to decide, and <a href="https://genpol.es/">GENPOL</a>, which studies the origins of gender-based political inequalities, thanks to a Spanish Ministry of Education research grant. That was my first experience of academia, and when I first started wondering how to bridge research with other actors, such as industry and policymakers.</p>
 
           <p>After graduating, I worked for a while as a public policy consultant, but my dream was still to pursue a highly technical postgraduate programme abroad, so I kept building my skills and sending applications. It paid off: I packed my things and moved even farther from home, to Paris. My MSc&amp;T in Data and Economics for Public Policy gives me the hard skills (econometrics and causal inference, statistical learning and fairness in machine learning, data engineering and collection) and lets me specialise in what I like most: the economics of AI, the economics of science and innovation, ethics in AI, and social network analysis.</p>
 
@@ -288,38 +288,59 @@
 
       <section id="research" class="fade d3">
         <p class="eyebrow">Research &amp; projects</p>
+
+        <h3 class="subhead">Ongoing projects</h3>
         <ul class="list">
           <li>
-            <span class="title">Economic Voting in Times of Crisis</span>
-            <span class="year">2024</span>
-            <span class="meta">Undergraduate thesis, Universidad Carlos III de Madrid · Highest Honours</span>
-            <span class="desc">Do voters punish governments less for the economy during recessions? Evidence from three post-electoral surveys (CIS) around Spain's 2019 and 2023 elections.</span>
-            <span class="links"><a href="writing-sample.pdf">Writing sample (PDF)</a></span>
+            <span class="title">A regulatory cost model (work in progress)</span>
+            <span class="year">2026–27</span>
+            <span class="meta">Policy in Action, École Polytechnique · confidential project with a French public authority</span>
+            <span class="desc">We are rebuilding a techno-economic regulatory cost model as a tested Python pipeline with a Streamlit app, drawing on competition economics (access pricing, cost allocation with Shapley values, stranded costs) to design policy scenarios. More details once the project can be made public.</span>
+          </li>
+          <li>
+            <span class="title">privlasso: differentially private LASSO for scikit-learn</span>
+            <span class="year">2026</span>
+            <span class="meta">Fairness and Privacy in Machine Learning, École Polytechnique · with Gabriel Himmelein</span>
+            <span class="desc">A scikit-learn-compatible Python package for differentially private LASSO, using the private Frank-Wolfe algorithm of Talwar, Thakurta and Zhang, with modular privacy accounting that compares basic, advanced and Rényi composition (Mironov). We evaluate it on high-dimensional synthetic and real-world data against scikit-learn's Lasso and IBM's diffprivlib.</span>
+            <span class="links"><a href="https://papers.nips.cc/paper/2015/hash/52d080a3e172c33fd6886a37e7288491-Abstract.html">Talwar et al. (2015)</a><a href="https://arxiv.org/abs/1702.07476">Mironov (2017)</a><!-- add a Code link once the repository is public --></span>
+          </li>
+          <li>
+            <span class="title">Big Tech in computer science research</span>
+            <span class="year">2026</span>
+            <span class="meta">Applied Statistical Learning, École Polytechnique · group project</span>
+            <span class="desc">How much do Big Tech firms shape computer science research? We built a dataset of about 86,000 computer science papers (2014 to 2022) from OpenAlex, tracking industry affiliations and funders, to predict which papers reach the top 10% most cited and to relate industry involvement to macroeconomic conditions across OECD countries and China. Builds on the work of Jurowetzki, Hain, Mateos-Garcia and Stathoulopoulos on the privatisation of AI research.</span>
+            <span class="links"><a href="https://github.com/victoriavivass/openalex-project">Code</a><a href="https://arxiv.org/abs/2102.01648">Jurowetzki et al. (2021)</a></span>
+          </li>
+        </ul>
+
+        <h3 class="subhead">Finished projects</h3>
+        <ul class="list">
+          <li>
+            <span class="title">SUPRINNO: comparing government support for business innovation</span>
+            <span class="year">2026</span>
+            <span class="meta">OECD, Directorate for Science, Technology and Innovation · SUPRINNO work package of the MABIS project</span>
+            <span class="desc">SUPRINNO maps government support for business R&amp;D and innovation so that it can be compared across countries; I worked on the European Commission and Netherlands workstreams. Using data from the EU Funding &amp; Tenders Portal API, I classified EU funding programmes by socio-economic objective (NABS), type of beneficiary and behavioural objective, following the Frascati and Oslo Manuals and the new measurement framework developed under the OECD's MABIS project. To do so, I combined rules and regular expressions with NLP: zero-shot classification, first with BART and then with a large Llama model able to reason through the manuals' definitions, and TF-IDF to measure the similarity between EU legal documents. My visualisations and part of this work were presented to national delegates at the NESTI Working Party, held within the 4th OECD Blue Sky Forum.</span>
+            <span class="links"><a href="https://www.oecd.org/en/publications/oecd-framework-for-mapping-and-quantifying-government-support-for-business-innovation_f30547e7-en.html">MABIS framework (OECD, 2023)</a><a href="https://www.oecd.org/en/events/2026/09/4th-oecd-blue-sky-forum-2026.html">4th OECD Blue Sky Forum</a></span>
           </li>
           <li>
             <span class="title">Mapping the adoption of language models in the social sciences</span>
             <span class="year">2025</span>
             <span class="meta">CREST (CNRS / IP Paris), Computational Social Sciences group</span>
-            <span class="desc">A reproducible Python pipeline that collects articles from the OpenAlex API and a text database of titles and abstracts tracking LLM use over time.</span>
-            <!-- Check that this repository link is right -->
+            <span class="desc">A reproducible Python pipeline that collects articles from the OpenAlex API for large-scale literature reviews, and a text database of titles and abstracts tracking how language models spread across the social sciences.</span>
             <span class="links"><a href="https://github.com/victoriavivass/OpenAlex-pipeline">Code</a></span>
           </li>
           <li>
-            <span class="title">SUPRINNO: comparing government support for business innovation</span>
-            <span class="year">2026</span>
-            <span class="meta">OECD, Directorate for Science, Technology and Innovation · NESTI Working Party</span>
-            <span class="desc">Responsible for the European Commission and Netherlands workstreams: narrowed 9,859 EU funding topics to 3,926 R&amp;D and innovation topics across 19 programmes, classified following the Frascati and Oslo Manuals.</span>
+            <span class="title">Economic Voting in Times of Crisis</span>
+            <span class="year">2024</span>
+            <span class="meta">Bachelor's thesis, Universidad Carlos III de Madrid · Highest Honours</span>
+            <span class="desc">Do voters punish governments less for the economy during recessions? Evidence from three post-electoral surveys (CIS) around Spain's 2019 and 2023 elections.</span>
+            <span class="links"><a href="writing-sample.pdf">Writing sample (PDF)</a></span>
           </li>
           <li>
-            <span class="title">Evaluating an AI assistant for EU financial regulation</span>
-            <span class="year">2026</span>
-            <span class="meta">ESMA, Data and Content Systems Unit</span>
-            <span class="desc">Reference answers, quality metrics and error analysis for a retrieval-augmented (RAG) system covering 14 regulations, including EMIR and MiFIR.</span>
-          </li>
-          <li>
-            <span class="title">Ecolab RAG system</span>
+            <span class="title">A RAG pipeline for Ecolab</span>
             <span class="year">2026</span>
             <span class="meta">École Polytechnique, applied project with the French public administration</span>
+            <span class="desc">A retrieval-augmented generation (RAG) system built for Ecolab as the first-year applied project of my master's.</span>
           </li>
         </ul>
       </section>
@@ -347,9 +368,10 @@
           <h2 style="margin-top: 32px;">Skills</h2>
           <div class="skills">
             <div><strong>Programming</strong><span>Python, R, SQL, VBA, LaTeX</span></div>
-            <div><strong>Data &amp; AI</strong><span>ML, NLP, RAG evaluation, APIs, PySpark</span></div>
-            <div><strong>Languages</strong><span>Spanish, English (C2), French (C1)</span></div>
+            <div><strong>Data &amp; AI</strong><span>Machine learning, NLP, language models, RAG evaluation, APIs, PySpark</span></div>
+            <div><strong>AI &amp; coding tools</strong><span>MCP, Claude Code, Codex, GitHub Copilot</span></div>
             <div><strong>Tools</strong><span>Git, Stata, Power BI, Databricks</span></div>
+            <div><strong>Languages</strong><span>Spanish, English, French</span></div>
           </div>
         </div>
       </section>
