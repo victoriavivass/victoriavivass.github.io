@@ -95,7 +95,7 @@
 
     /* Layout */
     .page {
-      max-width: 1180px; margin: 0 auto; padding: 48px 32px 32px;
+      max-width: 1180px; margin: 0 auto; padding: 48px 32px 80px;
       display: grid; grid-template-columns: 280px 1fr; gap: 64px; align-items: start;
     }
     .sidebar { position: sticky; top: 96px; }
@@ -170,19 +170,6 @@
     .skills strong { display: block; color: var(--heading); font-weight: 600; font-size: 0.85rem; }
     .skills span { color: var(--muted); }
 
-    /* Footer */
-    footer { border-top: 1px solid var(--border); margin-top: 72px; }
-    .footer-inner {
-      max-width: 1180px; margin: 0 auto; padding: 20px 32px 28px;
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 28px;
-      font-size: 0.86rem;
-    }
-    .footer-inner .who { color: var(--muted); }
-    .footer-inner .motto { font-family: var(--serif); font-style: italic; color: var(--heading); font-size: 1rem; }
-    .footer-links { display: flex; flex-wrap: wrap; gap: 20px; }
-    .footer-links a { color: var(--heading); }
-    .footer-links a:hover { color: var(--accent); }
-
     /* Gentle entrance */
     @media (prefers-reduced-motion: no-preference) {
       .fade { opacity: 0; transform: translateY(8px); animation: rise 0.6s ease forwards; }
@@ -200,7 +187,7 @@
       .lead { font-size: 1.4rem; }
     }
     @media (max-width: 640px) {
-      .masthead-inner, .page, .footer-inner { padding-left: 20px; padding-right: 20px; }
+      .masthead-inner, .page { padding-left: 20px; padding-right: 20px; }
       .nav { gap: 16px; }
       .nav a.hide-sm { display: none; }
       .brand { font-size: 1.05rem; }
@@ -358,19 +345,6 @@
       </section>
     </main>
   </div>
-
-  <footer>
-    <div class="footer-inner">
-      <span class="who">Data science · Econometrics</span>
-      <span class="motto">Data for better policy</span>
-      <span class="footer-links">
-        <a href="mailto:victoria.vivas.gutierrez@gmail.com">Email</a>
-        <a href="https://github.com/victoriavivass">GitHub</a>
-        <a href="https://www.linkedin.com/in/mar%C3%ADa-victoria-vivas-guti%C3%A9rrez-a5aa95252/">LinkedIn</a>
-        <a href="cv.pdf">CV</a>
-      </span>
-    </div>
-  </footer>
 
   <script>
     (function () {
