@@ -4,11 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>María Victoria Vivas Gutiérrez</title>
-  <meta name="description" content="Data scientist working on AI evaluation, science and innovation measurement, and AI policy. Master's student at École Polytechnique.">
+  <meta name="description" content="My interests lie in science, innovation and the labour market, and in how AI is changing all three. Master's student at École Polytechnique.">
   <meta name="theme-color" content="#0e0e0e">
+  <meta property="og:title" content="María Victoria Vivas Gutiérrez">
+  <meta property="og:description" content="My interests lie in science, innovation and the labour market, and in how AI is changing all three.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://victoriavivass.github.io/">
+  <meta property="og:image" content="https://victoriavivass.github.io/profile.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <script>
     // Apply the saved theme before the page paints, to avoid a flash.
     (function () {
@@ -22,7 +27,6 @@
     :root {
       --bg: #0e0e0e;
       --bg-glass: rgba(14, 14, 14, 0.88);
-      --surface: #171717;
       --text: #e8e6e3;
       --heading: #ffffff;
       --muted: #9b9893;
@@ -38,7 +42,6 @@
     html[data-theme="light"] {
       --bg: #faf9f7;
       --bg-glass: rgba(250, 249, 247, 0.9);
-      --surface: #ffffff;
       --text: #2b2926;
       --heading: #161514;
       --muted: #74706a;
@@ -50,7 +53,8 @@
     }
 
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
     body {
       margin: 0;
       background: var(--bg);
@@ -61,11 +65,14 @@
       -webkit-font-smoothing: antialiased;
     }
     ::selection { background: var(--accent-soft); }
+    h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
+    h1, h2 { font-family: var(--serif); color: var(--heading); font-weight: 600; }
     a { color: var(--accent); text-decoration: none; }
     a:hover { color: var(--accent-hover); }
-    h1, h2, h3 { font-family: var(--serif); color: var(--heading); font-weight: 600; margin: 0; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+    p { text-wrap: pretty; }
 
-    /* Masthead */
+    /* Top bar */
     .masthead {
       position: sticky; top: 0; z-index: 10;
       background: var(--bg-glass);
@@ -74,12 +81,10 @@
       border-bottom: 1px solid var(--border);
     }
     .masthead-inner {
-      max-width: 1180px; margin: 0 auto; padding: 16px 32px;
+      max-width: 1040px; margin: 0 auto; padding: 14px 32px;
       display: flex; align-items: center; justify-content: space-between; gap: 24px;
     }
-    .brand { font-family: var(--serif); font-weight: 600; font-size: 1.15rem; color: var(--heading); }
-    .brand:hover { color: var(--accent); }
-    .brand-short { display: none; }
+    .brand { font-family: var(--serif); font-weight: 600; font-size: 1.1rem; color: var(--heading); white-space: nowrap; }
     .nav { display: flex; align-items: center; gap: 28px; }
     .nav a { color: var(--muted); font-size: 0.95rem; }
     .nav a:hover { color: var(--heading); }
@@ -93,106 +98,79 @@
     html[data-theme="light"] .icon-sun { display: none; }
     html[data-theme="light"] .icon-moon { display: inline; }
 
-    /* Layout */
+    /* Layout: photo and links on the left, text on the right */
     .page {
-      max-width: 1180px; margin: 0 auto; padding: 48px 32px 80px;
-      display: grid; grid-template-columns: 280px 1fr; gap: 64px; align-items: start;
+      max-width: 1040px; margin: 0 auto; padding: 48px 32px 72px;
+      display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 64px; align-items: start;
     }
-    .sidebar { position: sticky; top: 96px; }
+    .sidebar { position: sticky; top: 106px; }
     .portrait {
-      width: 100%; aspect-ratio: 4 / 5; border-radius: 14px; overflow: hidden;
+      width: 100%; aspect-ratio: 4 / 5; border-radius: 12px; overflow: hidden;
       background: var(--accent-soft); display: flex; align-items: center; justify-content: center;
     }
     .portrait img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .portrait .initials { font-family: var(--serif); font-size: 3.2rem; color: var(--accent); }
-    .sidebar h1 { font-size: 1.5rem; line-height: 1.2; margin-top: 22px; }
-    .tagline { color: var(--muted); font-size: 0.9rem; margin: 6px 0 0; }
-    .route { font-family: var(--serif); font-style: italic; color: var(--accent); font-size: 0.92rem; margin: 10px 0 0; }
-    .facts { list-style: none; margin: 22px 0 0; padding: 0; }
-    .facts li { border-top: 1px solid var(--border); padding: 14px 0; }
-    .facts .label {
-      display: block; font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase;
-      color: var(--muted); font-weight: 600; margin-bottom: 4px;
-    }
-    .facts .org { display: block; color: var(--heading); font-weight: 600; font-size: 0.95rem; line-height: 1.35; }
-    .facts .detail { display: block; color: var(--muted); font-size: 0.82rem; line-height: 1.45; margin-top: 2px; }
-    .buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .portrait .initials { font-family: var(--serif); font-size: 3rem; color: var(--accent); }
+    .sidebar h1 { font-size: 1.4rem; line-height: 1.25; margin-top: 20px; }
     .btn {
-      display: inline-block; padding: 9px 16px; border-radius: 8px; font-size: 0.88rem; font-weight: 600;
-      border: 1px solid var(--accent);
+      display: inline-block; margin-top: 16px; padding: 9px 16px; border-radius: 8px;
+      background: var(--accent); color: var(--on-accent); font-size: 0.9rem; font-weight: 600;
     }
-    .btn-primary { background: var(--accent); color: var(--on-accent); }
-    .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: var(--on-accent); }
-    .btn-ghost { color: var(--accent); }
-    .btn-ghost:hover { background: var(--accent-soft); }
-    .social { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 14px; font-size: 0.88rem; font-weight: 600; }
+    .btn:hover { background: var(--accent-hover); color: var(--on-accent); }
+    .social { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 16px; font-size: 0.9rem; font-weight: 500; }
     .social a { color: var(--muted); }
     .social a:hover { color: var(--accent); }
 
-    /* Main column */
-    main { min-width: 0; }
+    /* Introduction */
     .lead {
       font-family: var(--serif); font-weight: 600; color: var(--heading);
-      font-size: 1.75rem; line-height: 1.3; margin: 0 0 24px; letter-spacing: -0.01em;
+      font-size: 1.75rem; line-height: 1.28; letter-spacing: -0.01em; text-wrap: balance;
     }
-    .lead a { color: var(--accent); }
-    .prose p { margin: 0 0 16px; color: var(--text); }
-    .prose a { color: var(--text); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+    .prose p { margin-top: 16px; }
+    .prose a { color: var(--text); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
     .prose a:hover { color: var(--accent); }
-    blockquote {
-      margin: 26px 0 0; padding: 2px 0 2px 20px; border-left: 3px solid var(--accent);
-      font-family: var(--serif); font-style: italic; font-size: 1.12rem; color: var(--heading);
-    }
-    section { margin-top: 56px; padding-top: 36px; border-top: 1px solid var(--border); }
-    .eyebrow {
-      font-family: var(--sans); font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase;
-      color: var(--muted); font-weight: 600; margin: 0 0 8px;
-    }
-    .subhead { font-size: 1.15rem; margin: 26px 0 2px; }
-    .eyebrow + .subhead { margin-top: 10px; }
-    .list { list-style: none; margin: 0; padding: 0; }
-    .list li {
-      display: grid; grid-template-columns: 1fr auto; gap: 4px 24px;
-      padding: 16px 0; border-bottom: 1px solid var(--border);
-    }
-    .list .title { color: var(--heading); font-weight: 600; font-size: 1rem; line-height: 1.4; }
-    .list .meta { color: var(--muted); font-size: 0.86rem; grid-column: 1; }
-    .list .desc { color: var(--text); font-size: 0.9rem; grid-column: 1; margin-top: 4px; }
-    .list .year { color: var(--muted); font-size: 0.86rem; grid-column: 2; grid-row: 1; white-space: nowrap; }
-    .list .links { grid-column: 1; font-size: 0.85rem; margin-top: 4px; }
-    .list .links a { margin-right: 14px; font-weight: 500; }
-    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
-    .two-col h2 { font-size: 1.2rem; margin-bottom: 6px; }
-    .compact li { padding: 12px 0; }
-    .compact .title { font-weight: 500; font-size: 0.95rem; }
-    .skills { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 32px; margin-top: 6px; }
-    .skills div { font-size: 0.92rem; }
-    .skills strong { display: block; color: var(--heading); font-weight: 600; font-size: 0.85rem; }
-    .skills span { color: var(--muted); }
 
-    /* Gentle entrance */
-    @media (prefers-reduced-motion: no-preference) {
-      .fade { opacity: 0; transform: translateY(8px); animation: rise 0.6s ease forwards; }
-      .fade.d2 { animation-delay: 0.08s; }
-      .fade.d3 { animation-delay: 0.16s; }
-      @keyframes rise { to { opacity: 1; transform: none; } }
-    }
+    /* Projects */
+    .block { margin-top: 44px; padding-top: 36px; border-top: 1px solid var(--border); }
+    .block h2 { font-size: 1.3rem; line-height: 1.3; }
+    .project + h2 { margin-top: 40px; }
+    .project { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 24px; margin-top: 14px; }
+    .project + .project { margin-top: 24px; }
+    .project h3 { font-size: 1rem; font-weight: 600; line-height: 1.5; color: var(--heading); }
+    .project p { grid-column: 1 / -1; font-size: 0.95rem; }
+    .project .meta { color: var(--muted); font-size: 0.88rem; }
+    .project .desc { margin-top: 6px; }
+    .project .links { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 6px; font-weight: 500; }
+    .year { color: var(--muted); font-size: 0.88rem; line-height: 1.7; white-space: nowrap; }
 
-    /* Responsive */
+    /* Experience, education and skills */
+    .two-col { display: grid; grid-template-columns: 1.1fr 1fr; gap: 36px 40px; }
+    .rows { list-style: none; margin-top: 10px; }
+    .rows li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; padding: 5px 0; font-size: 0.95rem; line-height: 1.5; }
+    .rows .meta { grid-column: 1; color: var(--muted); font-size: 0.88rem; }
+    .skills { grid-column: 1 / -1; }
+    .skills dl { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 8px 16px; margin-top: 12px; font-size: 0.95rem; }
+    .skills dt { color: var(--muted); }
+
     @media (max-width: 900px) {
-      .page { grid-template-columns: 1fr; gap: 36px; padding-top: 32px; }
-      .sidebar { position: static; }
-      .portrait { max-width: 240px; }
-      .two-col, .skills { grid-template-columns: 1fr; gap: 28px; }
-      .lead { font-size: 1.4rem; }
+      .page { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-top: 32px; }
+      .sidebar { position: static; display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 24px; align-items: center; }
+      .sidebar h1 { margin-top: 0; }
     }
     @media (max-width: 640px) {
       .masthead-inner, .page { padding-left: 20px; padding-right: 20px; }
-      .nav { gap: 16px; }
-      .nav a.hide-sm { display: none; }
-      .brand { font-size: 1.05rem; }
-      .brand-full { display: none; }
-      .brand-short { display: inline; }
+      .nav { gap: 18px; }
+      .nav .hide-sm { display: none; }
+      .sidebar { grid-template-columns: 112px minmax(0, 1fr); gap: 20px; }
+      .sidebar h1 { font-size: 1.25rem; }
+      .btn, .social { margin-top: 12px; }
+      .social { gap: 6px 14px; }
+      .lead { font-size: 1.45rem; }
+      .two-col { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    @media print {
+      .masthead, .btn { display: none; }
+      .sidebar { position: static; }
     }
   </style>
 </head>
@@ -200,7 +178,7 @@
 
   <header class="masthead">
     <div class="masthead-inner">
-      <a class="brand" href="#top"><span class="brand-full">María Victoria Vivas Gutiérrez</span><span class="brand-short">Victoria Vivas</span></a>
+      <a class="brand" href="#top">Victoria Vivas</a>
       <nav class="nav" aria-label="Main">
         <a href="#research">Research</a>
         <a href="#experience" class="hide-sm">Experience</a>
@@ -215,145 +193,158 @@
 
   <div class="page" id="top">
 
-    <aside class="sidebar fade">
+    <aside class="sidebar">
       <div class="portrait">
-        <!-- Add your photo to the repository as profile.jpg -->
+        <!-- Your photo is profile.jpg in the repository -->
         <img src="profile.jpg" alt="Portrait of María Victoria Vivas Gutiérrez"
              onerror="this.parentNode.innerHTML='&lt;span class=&quot;initials&quot;&gt;MV&lt;/span&gt;'">
       </div>
-      <h1>María Victoria Vivas&nbsp;Gutiérrez</h1>
-
-      <div class="buttons">
-        <a class="btn btn-primary" href="#research">See my work</a>
-        <a class="btn btn-ghost" href="cv.pdf">Curriculum vitae</a>
-      </div>
-      <div class="social">
-        <a href="https://www.linkedin.com/in/mar%C3%ADa-victoria-vivas-guti%C3%A9rrez-a5aa95252/" target="_blank" rel="noopener">LinkedIn ↗</a>
-        <a href="https://github.com/victoriavivass" target="_blank" rel="noopener">GitHub ↗</a>
+      <div>
+        <h1>María Victoria Vivas&nbsp;Gutiérrez</h1>
+        <a class="btn" href="cv.pdf">Curriculum vitae</a>
+        <div class="social">
+          <a href="mailto:victoria.vivas.gutierrez@gmail.com">Email</a>
+          <a href="https://www.linkedin.com/in/mar%C3%ADa-victoria-vivas-guti%C3%A9rrez-a5aa95252/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/victoriavivass" target="_blank" rel="noopener">GitHub</a>
+        </div>
       </div>
     </aside>
 
     <main>
-      <div class="fade d2">
-        <p class="lead">I'm Victoria, a master's candidate at <a href="https://www.polytechnique.edu/">École Polytechnique</a> in Paris, turning data science and economics into better science and tech policy!</p>
 
-        <div class="prose">
-          <p>I'm now based in Paris after studying my bachelor's in Madrid, but I come from Cáceres, a small city in Extremadura, in south-western Spain. I invite you all to visit: amazing people and amazing food!</p>
-
-          <p>At <a href="https://www.uc3m.es/">Universidad Carlos III de Madrid</a>, I studied a bachelor's in Political Science, where much of my work leaned towards political economy (see my bachelor's thesis below), alongside a minor in Data Science and Engineering. As an undergraduate, I also joined two research teams: the Spanish National Research Council (CSIC), working with <a href="https://ipp.csic.es/en/personal/raul-lopez-perez">Raúl López-Pérez</a> on a behavioural economics paper about how memory and limited attention shape the information we use to decide, and <a href="https://genpol.es/">GENPOL</a>, which studies the origins of gender-based political inequalities, thanks to a Spanish Ministry of Education research grant. That was my first experience of academia, and when I first started wondering how to bridge research with other actors, such as industry and policymakers.</p>
-
-          <p>After graduating, I worked for a while as a public policy consultant, but my dream was still to pursue a highly technical postgraduate programme abroad, so I kept building my skills and sending applications. It paid off: I packed my things and moved even farther from home, to Paris. My MSc&amp;T in Data and Economics for Public Policy gives me the hard skills (econometrics and causal inference, statistical learning and fairness in machine learning, data engineering and collection) and lets me specialise in what I like most: the economics of AI, the economics of science and innovation, ethics in AI, and social network analysis.</p>
-
-          <p>In Paris, I've taken every opportunity my programme allowed. With the Computational Social Sciences team at <a href="https://crest.science/">CREST</a> (CNRS / IP Paris), I built my first pipeline on OpenAlex, my first time working with scientometric data, and joined the team's diverse weekly seminars. During my internship period, I was selected to join the <a href="https://www.oecd.org/">OECD's Directorate for Science, Technology and Innovation</a> (more about my work below), a turning point for both my methods and my interests. I even helped organise and attended the <a href="https://www.oecd.org/en/events/2026/09/4th-oecd-blue-sky-forum-2026.html">4th OECD Blue Sky Forum</a>, listening to researchers, industry and policymakers from all over the world discuss the future of science policy. That experience truly shaped my career interests.</p>
-
-          <p>At the <a href="https://www.esma.europa.eu/">European Securities and Markets Authority</a> (ESMA), I held my most technical role so far. In the Data Intelligence and Technology department, I worked with external providers to automate internal processes and had my first hands-on experience with AI agents and agentic pipelines, at a pace closer to a start-up than you might expect.</p>
-
-          <p>Beyond work, I couldn't be happier with the friends and experiences Paris has given me, especially in the community of the <a href="https://www.ciup.fr/">Cité internationale universitaire de Paris</a>, where there are talks and events every day. You'll usually find me reading at the Maison internationale (lots of Žižek, but also the Dream Harbor series), at ballet or pilates, or having coffee and pastries with friends. Feel free to reach out if you're around!</p>
-        </div>
-
-        <blockquote>Updates coming soon, so stay tuned!</blockquote>
+      <!-- Introduction -->
+      <p class="lead">Hi, I'm Victoria!<br>My interests lie in science, innovation and the labour market, and in how AI is changing all three.</p>
+      <div class="prose">
+        <p>I'm a master's student in economics and data science at <a href="https://www.polytechnique.edu/">École Polytechnique</a> in Paris. I'm curious about the whole picture: how research is organised and funded, how researchers build their careers and, more broadly, how technology is changing society.</p>
+        <p>Work is a big part of that. I want to understand who gets hired as AI spreads, which skills they need and how people start a career. This year I'm taking Labour Economics and Economics of AI, and I follow projects like <a href="https://pulse.linkedin.com/">LinkedIn Pulse</a> and its paper <a href="https://delivery-p143253-e1476319.adobeaemcloud.com/adobe/assets/urn:aaid:aem:5722483d-7714-488a-aa7d-bd878085aa32/original/as/TheAdaptationChallenge_LSE_GlobalForum.pdf">The Adaptation Challenge</a>.</p>
+        <p>I started out in Political Science, and a minor in Data Science and Engineering showed me how much I like technology. I wanted to use those skills in social science research, which took me to two teams as an undergraduate: first the Institute of Public Goods and Policies, part of the Spanish National Research Council (CSIC), and then <a href="https://genpol.es/">GENPOL</a>, a project on gender gaps in politics. That work helped me choose the method for my bachelor's thesis on political economy which, ironically, was the most economics-heavy part of my degree!</p>
+        <p>All of this brought me to my master's in Paris, and then to the <a href="https://www.oecd.org/">OECD's Directorate for Science, Technology and Innovation</a>, which changed the way I look at things. I spent six months working on SUPRINNO, a database that compares public support for innovation across countries, and helped organise the <a href="https://www.oecd.org/en/events/2026/09/4th-oecd-blue-sky-forum-2026.html">4th Blue Sky Forum</a>, the OECD's once-a-decade conference on measuring science and innovation. That is when I realised how much I enjoy studying innovation itself. Since then, the question I keep coming back to is what AI will change in research, and what scientific discovery will look like for the next generation.</p>
+        <p>I see myself somewhere between data science and economics, even if it feels strange to define myself in one word. What I keep from political science is the goal: I want my work to be useful to the people who make policy.</p>
       </div>
 
-      <section id="research" class="fade d3">
-        <p class="eyebrow">Research &amp; projects</p>
+      <!-- Projects, grouped by question -->
+      <section class="block" id="research">
 
-        <h3 class="subhead">Ongoing projects</h3>
-        <ul class="list">
-          <li>
-            <span class="title">A regulatory cost model (work in progress)</span>
-            <span class="year">2026–27</span>
-            <span class="meta">Policy in Action, École Polytechnique · confidential project with a French public authority</span>
-            <span class="desc">We are rebuilding a techno-economic regulatory cost model as a tested Python pipeline with a Streamlit app, drawing on competition economics (access pricing, cost allocation with Shapley values, stranded costs) to design policy scenarios. More details once the project can be made public.</span>
-          </li>
-          <li>
-            <span class="title">privlasso: differentially private LASSO for scikit-learn</span>
-            <span class="year">2026</span>
-            <span class="meta">Fairness and Privacy in Machine Learning, École Polytechnique · with Gabriel Himmelein</span>
-            <span class="desc">A scikit-learn-compatible Python package for differentially private LASSO, using the private Frank-Wolfe algorithm of Talwar, Thakurta and Zhang, with modular privacy accounting that compares basic, advanced and Rényi composition (Mironov). We evaluate it on high-dimensional synthetic and real-world data against scikit-learn's Lasso and IBM's diffprivlib.</span>
-            <span class="links"><a href="https://papers.nips.cc/paper/2015/hash/52d080a3e172c33fd6886a37e7288491-Abstract.html">Talwar et al. (2015)</a><a href="https://arxiv.org/abs/1702.07476">Mironov (2017)</a><!-- add a Code link once the repository is public --></span>
-          </li>
-          <li>
-            <span class="title">Big Tech in computer science research</span>
-            <span class="year">2026</span>
-            <span class="meta">Applied Statistical Learning, École Polytechnique · group project</span>
-            <span class="desc">How much do Big Tech firms shape computer science research? We built a dataset of about 86,000 computer science papers (2014 to 2022) from OpenAlex, tracking industry affiliations and funders, to predict which papers reach the top 10% most cited and to relate industry involvement to macroeconomic conditions across OECD countries and China. Builds on the work of Jurowetzki, Hain, Mateos-Garcia and Stathoulopoulos on the privatisation of AI research.</span>
-            <span class="links"><a href="https://github.com/victoriavivass/openalex-project">Code</a><a href="https://arxiv.org/abs/2102.01648">Jurowetzki et al. (2021)</a></span>
-          </li>
-        </ul>
+        <h2>Who does the research</h2>
+        <article class="project">
+          <h3>Big Tech in computer science research</h3>
+          <span class="year">2026</span>
+          <p class="meta">Group project with Charles Pyle and Alice Petillon</p>
+          <p class="desc">Papers with a Big Tech author are 20 percentage points more likely than papers with no company author to be among the 10% most cited of their year. About 5 points remain when we compare similar teams, topics and venues. For other companies, nothing remains. We built the dataset from OpenAlex, with 85,858 papers published between 2014 and 2022. These are associations, not causal effects.</p>
+          <p class="links"><a href="https://github.com/victoriavivass/openalex-project">Code and data</a><a href="https://arxiv.org/abs/2102.01648">The paper we build on</a></p>
+        </article>
 
-        <h3 class="subhead">Finished projects</h3>
-        <ul class="list">
-          <li>
-            <span class="title">SUPRINNO: comparing government support for business innovation</span>
-            <span class="year">2026</span>
-            <span class="meta">OECD, Directorate for Science, Technology and Innovation · SUPRINNO work package of the MABIS project</span>
-            <span class="desc">SUPRINNO maps government support for business R&amp;D and innovation so that it can be compared across countries; I worked on the European Commission and Netherlands workstreams. Using data from the EU Funding &amp; Tenders Portal API, I classified EU funding programmes by socio-economic objective (NABS), type of beneficiary and behavioural objective, following the Frascati and Oslo Manuals and the new measurement framework developed under the OECD's MABIS project. To do so, I combined rules and regular expressions with NLP: zero-shot classification, first with BART and then with a large Llama model able to reason through the manuals' definitions, and TF-IDF to measure the similarity between EU legal documents. My visualisations and part of this work were presented to national delegates at the NESTI Working Party, held within the 4th OECD Blue Sky Forum.</span>
-            <span class="links"><a href="https://www.oecd.org/en/publications/oecd-framework-for-mapping-and-quantifying-government-support-for-business-innovation_f30547e7-en.html">MABIS framework (OECD, 2023)</a><a href="https://www.oecd.org/en/events/2026/09/4th-oecd-blue-sky-forum-2026.html">4th OECD Blue Sky Forum</a></span>
-          </li>
-          <li>
-            <span class="title">Mapping the adoption of language models in the social sciences</span>
-            <span class="year">2025</span>
-            <span class="meta">CREST (CNRS / IP Paris), Computational Social Sciences group</span>
-            <span class="desc">A reproducible Python pipeline that collects articles from the OpenAlex API for large-scale literature reviews, and a text database of titles and abstracts tracking how language models spread across the social sciences.</span>
-            <span class="links"><a href="https://github.com/victoriavivass/OpenAlex-pipeline">Code</a></span>
-          </li>
-          <li>
-            <span class="title">Economic Voting in Times of Crisis</span>
-            <span class="year">2024</span>
-            <span class="meta">Bachelor's thesis, Universidad Carlos III de Madrid · Highest Honours</span>
-            <span class="desc">Do voters punish governments less for the economy during recessions? Evidence from three post-electoral surveys (CIS) around Spain's 2019 and 2023 elections.</span>
-            <span class="links"><a href="writing-sample.pdf">Writing sample (PDF)</a></span>
-          </li>
-          <li>
-            <span class="title">A RAG pipeline for Ecolab</span>
-            <span class="year">2026</span>
-            <span class="meta">École Polytechnique, applied project with the French public administration</span>
-            <span class="desc">A retrieval-augmented generation (RAG) system built for Ecolab as the first-year applied project of my master's.</span>
-          </li>
-        </ul>
+        <h2>What AI is changing</h2>
+        <article class="project">
+          <h3>How language models spread across the social sciences</h3>
+          <span class="year">2025</span>
+          <p class="meta">CREST (CNRS and IP Paris), Computational Social Sciences group</p>
+          <p class="desc">A pipeline that collects articles from leading sociology and political science journals through OpenAlex, and tracks how often language models and other text-analysis methods appear in them since 2010.</p>
+          <p class="links"><a href="https://github.com/victoriavivass/OpenAlex-pipeline">Code</a></p>
+        </article>
+
+        <h2>How innovation is funded</h2>
+        <article class="project">
+          <h3>SUPRINNO, a database of public support for business innovation</h3>
+          <span class="year">2026</span>
+          <p class="meta">OECD, Directorate for Science, Technology and Innovation</p>
+          <p class="desc">SUPRINNO makes government support for business R&amp;D and innovation comparable across countries. I was responsible for the European Commission and the Netherlands. For the EU, I collected 9,859 funding topics, kept the 3,926 on R&amp;D and innovation, and used rules and language models to classify them following the Frascati and Oslo Manuals. My charts were presented to national delegates at the NESTI Working Party.</p>
+          <p class="links"><a href="https://www.oecd.org/en/publications/oecd-framework-for-mapping-and-quantifying-government-support-for-business-innovation_f30547e7-en.html">The OECD framework behind it</a></p>
+        </article>
+        <article class="project">
+          <h3>Picking winners or funding everyone?</h3>
+          <p class="meta">Research proposal</p>
+          <p class="desc">Do R&amp;D grants or tax credits lead to better innovation? I propose a way to compare them in France, measuring quality with the citations that patents receive.</p>
+          <!-- This link shows up by itself once research-proposal.pdf is in the repository -->
+          <p class="links"><a href="research-proposal.pdf" data-if-exists hidden>Read the proposal (PDF)</a></p>
+        </article>
+
       </section>
 
-      <section id="experience" class="two-col">
+      <section class="block">
+        <h2>Other projects</h2>
+        <article class="project">
+          <h3>Regulatory cost model</h3>
+          <span class="year">2026–27</span>
+          <p>Rebuilding a regulator's cost model as a tested Python pipeline, with a French public authority. Confidential for now.</p>
+        </article>
+        <article class="project">
+          <h3>privlasso</h3>
+          <span class="year">2026</span>
+          <p>A scikit-learn-compatible package for differentially private LASSO, with Gabriel Himmelein.</p>
+        </article>
+        <article class="project">
+          <h3>RAG prototype for Ecolab</h3>
+          <span class="year">2026</span>
+          <p>Lets staff at the French Ministry for Ecological Transition search data in plain language.</p>
+        </article>
+        <article class="project">
+          <h3>Economic voting in times of crisis</h3>
+          <span class="year">2024</span>
+          <!-- The link shows up by itself once writing-sample.pdf is in the repository -->
+          <p>My bachelor's thesis, awarded Highest Honours. <a href="writing-sample.pdf" data-if-exists hidden>Read it (PDF)</a></p>
+        </article>
+      </section>
+
+      <section class="block two-col" id="experience">
         <div>
           <h2>Experience</h2>
-          <ul class="list compact">
-            <li><span class="title">Data Scientist, ESMA</span><span class="year">2026</span><span class="meta">Paris</span></li>
-            <li><span class="title">Science, Technology and Policy Intern, OECD</span><span class="year">2026</span><span class="meta">Paris</span></li>
-            <li><span class="title">Research Assistant, CREST</span><span class="year">2025</span><span class="meta">Palaiseau</span></li>
-            <li><span class="title">Public Policy Consultant, ROMAN</span><span class="year">2024–25</span><span class="meta">Madrid</span></li>
-            <li><span class="title">Research Assistant, GENPOL (UC3M)</span><span class="year">2023–24</span><span class="meta">Getafe</span></li>
-            <li><span class="title">Research Assistant, CSIC</span><span class="year">2023</span><span class="meta">Madrid</span></li>
+          <ul class="rows">
+            <li><span>Data Scientist, ESMA</span><span class="year">2026</span></li>
+            <li><span>Science, Technology and Policy Intern, OECD</span><span class="year">2026</span></li>
+            <li><span>Research Assistant, CREST</span><span class="year">2025</span></li>
+            <li><span>Public Policy Consultant, ROMAN</span><span class="year">2024–25</span></li>
+            <li><span>Research Assistant, GENPOL (UC3M)</span><span class="year">2023–24</span></li>
+            <li><span>Research Assistant, CSIC</span><span class="year">2023</span></li>
           </ul>
         </div>
         <div>
           <h2>Education</h2>
-          <ul class="list compact">
-            <li><span class="title">Master's in Data and Economics for Public Policy</span><span class="year">2025–27</span><span class="meta">École Polytechnique</span></li>
-            <li><span class="title">Foundations in Data Science</span><span class="year">2025</span><span class="meta">Universitat Oberta de Catalunya</span></li>
-            <li><span class="title">Bachelor's in Political Science, minor in Data Science</span><span class="year">2020–24</span><span class="meta">Universidad Carlos III de Madrid</span></li>
-            <li><span class="title">Erasmus exchange</span><span class="year">2023</span><span class="meta">Université Catholique de Lille (ESPOL)</span></li>
+          <ul class="rows">
+            <li><span>Master's in Data and Economics for Public Policy</span><span class="year">2025–27</span><span class="meta">École Polytechnique</span></li>
+            <li><span>Foundations in Data Science</span><span class="year">2025</span><span class="meta">Universitat Oberta de Catalunya</span></li>
+            <li><span>Bachelor's in Political Science, minor in Data Science</span><span class="year">2020–24</span><span class="meta">Universidad Carlos III de Madrid</span></li>
           </ul>
-          <h2 style="margin-top: 32px;">Skills</h2>
-          <div class="skills">
-            <div><strong>Programming</strong><span>Python, R, SQL, VBA, LaTeX</span></div>
-            <div><strong>Data &amp; AI</strong><span>Machine learning, NLP, language models, RAG evaluation, APIs, PySpark</span></div>
-            <div><strong>AI &amp; coding tools</strong><span>MCP, Claude Code, Codex, GitHub Copilot</span></div>
-            <div><strong>Tools</strong><span>Git, Stata, Power BI, Databricks</span></div>
-            <div><strong>Languages</strong><span>Spanish, English, French</span></div>
-          </div>
+        </div>
+        <div class="skills">
+          <h2>Master's courses</h2>
+          <dl>
+            <dt>Economics</dt><dd>Labour Economics, Economics of AI, Industrial Organisation, Econometrics of Competition, Competition Policy, Public Economics</dd>
+            <dt>Econometrics</dt><dd>Applied Econometrics (difference-in-differences, instrumental variables, regression discontinuity, event studies), Machine Learning for Causal Inference, Machine Learning for Econometrics</dd>
+            <dt>Data science</dt><dd>Statistical Learning, Natural Language Processing, Social Network Analysis, Fairness and Privacy in Machine Learning</dd>
+          </dl>
+        </div>
+        <div class="skills">
+          <h2>Skills</h2>
+          <dl>
+            <dt>Tools</dt><dd>Python, R, SQL, Stata, Git</dd>
+            <dt>Languages</dt><dd>Spanish (native), English (C2), French (C1)</dd>
+          </dl>
         </div>
       </section>
+
+      <section class="block prose">
+        <p style="margin-top: 0;">I come from Cáceres, a small city in south-western Spain. Do visit: amazing people and amazing food! I'm based in Paris, where you'll find me obsessively polishing my French, reading at the <a href="https://www.ciup.fr/">Cité internationale</a> (lots of philosophy, especially Žižek, but also the Dream Harbor series), or at ballet or pilates.</p>
+        <p>If any of this overlaps with your work, please <a href="mailto:victoria.vivas.gutierrez@gmail.com">write to me</a>!</p>
+      </section>
+
     </main>
   </div>
 
   <script>
     (function () {
-      var btn = document.getElementById('themeToggle');
-      btn.addEventListener('click', function () {
-        var light = document.documentElement.getAttribute('data-theme') === 'light';
-        if (light) document.documentElement.removeAttribute('data-theme');
-        else document.documentElement.setAttribute('data-theme', 'light');
+      var root = document.documentElement;
+      document.getElementById('themeToggle').addEventListener('click', function () {
+        var light = root.getAttribute('data-theme') === 'light';
+        if (light) root.removeAttribute('data-theme');
+        else root.setAttribute('data-theme', 'light');
         try { localStorage.setItem('theme', light ? 'dark' : 'light'); } catch (e) {}
+      });
+      // Show a PDF link only when the file is in the repository, so no link is ever broken
+      document.querySelectorAll('a[data-if-exists]').forEach(function (a) {
+        fetch(a.getAttribute('href'), { method: 'HEAD' })
+          .then(function (r) { if (r.ok) a.hidden = false; })
+          .catch(function () {});
       });
     })();
   </script>
