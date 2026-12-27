@@ -125,6 +125,7 @@
       font-family: var(--serif); font-weight: 600; color: var(--heading);
       font-size: 1.75rem; line-height: 1.28; letter-spacing: -0.01em; text-wrap: balance;
     }
+    .lead span { display: block; text-wrap: balance; }
     .prose p { margin-top: 16px; }
     .prose a { color: var(--text); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
     .prose a:hover { color: var(--accent); }
@@ -148,8 +149,15 @@
     .rows li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; padding: 5px 0; font-size: 0.95rem; line-height: 1.5; }
     .rows .meta { grid-column: 1; color: var(--muted); font-size: 0.88rem; }
     .skills { grid-column: 1 / -1; }
-    .skills dl { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 8px 16px; margin-top: 12px; font-size: 0.95rem; }
+    .skills dl { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 10px 20px; margin-top: 12px; font-size: 0.95rem; }
     .skills dt { color: var(--muted); }
+
+    /* Projects and papers by other people */
+    .likes ul { list-style: none; margin-top: 12px; }
+    .likes li + li { margin-top: 18px; }
+    .likes li > a { display: block; font-weight: 600; line-height: 1.45; }
+    .likes p { margin-top: 3px; font-size: 0.95rem; line-height: 1.55; }
+    .likes .meta { color: var(--muted); font-size: 0.88rem; line-height: 1.5; }
 
     @media (max-width: 900px) {
       .page { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-top: 32px; }
@@ -213,10 +221,9 @@
     <main>
 
       <!-- Introduction -->
-      <p class="lead">Hi, I'm Victoria!<br>My interests lie in science, innovation and the labour market, and in how AI is changing all three.</p>
+      <p class="lead"><span>Hi, I'm Victoria!</span> <span>My interests lie in science, innovation and the labour market, and in how AI is changing all three.</span></p>
       <div class="prose">
-        <p>I'm a master's student in economics and data science at <a href="https://www.polytechnique.edu/">École Polytechnique</a> in Paris. I'm curious about the whole picture: how research is organised and funded, how researchers build their careers and, more broadly, how technology is changing society.</p>
-        <p>Work is a big part of that. I want to understand who gets hired as AI spreads, which skills they need and how people start a career. This year I'm taking Labour Economics and Economics of AI, and I follow projects like <a href="https://pulse.linkedin.com/">LinkedIn Pulse</a> and its paper <a href="https://delivery-p143253-e1476319.adobeaemcloud.com/adobe/assets/urn:aaid:aem:5722483d-7714-488a-aa7d-bd878085aa32/original/as/TheAdaptationChallenge_LSE_GlobalForum.pdf">The Adaptation Challenge</a>.</p>
+        <p>I'm a master's student in economics and data science at <a href="https://www.polytechnique.edu/">École Polytechnique</a> in Paris. Thanks to my coursework, especially Labour Economics and Economics of AI, I became curious about the whole picture: how research is organised and funded, how researchers build their careers and, more broadly, how technology is changing society. Work is a big part of that. I want to understand who gets hired as AI spreads, which skills they need and how people start a career.</p>
         <p>I started out in Political Science, and a minor in Data Science and Engineering showed me how much I like technology. I wanted to use those skills in social science research, which took me to two teams as an undergraduate: first the Institute of Public Goods and Policies, part of the Spanish National Research Council (CSIC), and then <a href="https://genpol.es/">GENPOL</a>, a project on gender gaps in politics. That work helped me choose the method for my bachelor's thesis on political economy which, ironically, was the most economics-heavy part of my degree!</p>
         <p>All of this brought me to my master's in Paris, and then to the <a href="https://www.oecd.org/">OECD's Directorate for Science, Technology and Innovation</a>, which changed the way I look at things. I spent six months working on SUPRINNO, a database that compares public support for innovation across countries, and helped organise the <a href="https://www.oecd.org/en/events/2026/09/4th-oecd-blue-sky-forum-2026.html">4th Blue Sky Forum</a>, the OECD's once-a-decade conference on measuring science and innovation. That is when I realised how much I enjoy studying innovation itself. Since then, the question I keep coming back to is what AI will change in research, and what scientific discovery will look like for the next generation.</p>
         <p>I see myself somewhere between data science and economics, even if it feels strange to define myself in one word. What I keep from political science is the goal: I want my work to be useful to the people who make policy.</p>
@@ -225,13 +232,29 @@
       <!-- Projects, grouped by question -->
       <section class="block" id="research">
 
+        <h2>How governments support innovation</h2>
+        <article class="project">
+          <h3>SUPRINNO, a database of public support for business innovation</h3>
+          <span class="year">2026</span>
+          <p class="meta">OECD, Directorate for Science, Technology and Innovation</p>
+          <p class="desc">SUPRINNO makes government support for business R&amp;D and innovation comparable across countries. I was responsible for the European Commission and the Netherlands. For the EU, I collected 9,859 funding topics, kept the 3,926 on R&amp;D and innovation, and used rules and language models to classify them by activity, beneficiary and policy objective. My charts were presented to national delegates at the NESTI Working Party.</p>
+          <p class="links"><a href="https://www.oecd.org/en/publications/oecd-framework-for-mapping-and-quantifying-government-support-for-business-innovation_f30547e7-en.html">The OECD framework behind it</a></p>
+        </article>
+        <article class="project">
+          <h3>Picking winners or funding everyone?</h3>
+          <p class="meta">Research proposal for my Public Economics course</p>
+          <p class="desc">Do R&amp;D grants or tax credits lead to better innovation? I propose a way to compare them in France, measuring quality with the citations that patents receive.</p>
+          <!-- This link shows up by itself once research-proposal.pdf is in the repository -->
+          <p class="links"><a href="research-proposal.pdf" data-if-exists hidden>Read the proposal (PDF)</a></p>
+        </article>
+
         <h2>Who does the research</h2>
         <article class="project">
-          <h3>Big Tech in computer science research</h3>
+          <h3>Does Big Tech involvement help predict highly cited computer science papers?</h3>
           <span class="year">2026</span>
-          <p class="meta">Group project with Charles Pyle and Alice Petillon</p>
-          <p class="desc">Papers with a Big Tech author are 20 percentage points more likely than papers with no company author to be among the 10% most cited of their year. About 5 points remain when we compare similar teams, topics and venues. For other companies, nothing remains. We built the dataset from OpenAlex, with 85,858 papers published between 2014 and 2022. These are associations, not causal effects.</p>
-          <p class="links"><a href="https://github.com/victoriavivass/openalex-project">Code and data</a><a href="https://arxiv.org/abs/2102.01648">The paper we build on</a></p>
+          <p class="meta">Report with Charles Pyle and Alice Petillon, for Applied Statistical Learning (ENSAE)</p>
+          <p class="desc">AI researchers keep moving from universities to a handful of technology companies. We ask whether high-impact research moves with them, using 85,858 papers from OpenAlex (2014–2022) and five models, from logistic regression to a neural network. Papers with a Big Tech author are among the 10% most cited more often, by 20 percentage points. The gap falls to about 5 once we account for team, topic, country, funding and venue, and for other companies it disappears. Knowing that Big Tech is involved adds almost nothing to the prediction: the number of references says much more. This is a master's project, and the results are associations, not causal effects.</p>
+          <p class="links"><a href="https://github.com/victoriavivass/openalex-project/blob/main/Computer_Science_Research_Report.pdf">Read the report</a><a href="https://github.com/victoriavivass/openalex-project">Code and data</a><a href="https://arxiv.org/abs/2102.01648">Builds on Jurowetzki et al. (2021)</a></p>
         </article>
 
         <h2>What AI is changing</h2>
@@ -241,22 +264,6 @@
           <p class="meta">CREST (CNRS and IP Paris), Computational Social Sciences group</p>
           <p class="desc">A pipeline that collects articles from leading sociology and political science journals through OpenAlex, and tracks how often language models and other text-analysis methods appear in them since 2010.</p>
           <p class="links"><a href="https://github.com/victoriavivass/OpenAlex-pipeline">Code</a></p>
-        </article>
-
-        <h2>How innovation is funded</h2>
-        <article class="project">
-          <h3>SUPRINNO, a database of public support for business innovation</h3>
-          <span class="year">2026</span>
-          <p class="meta">OECD, Directorate for Science, Technology and Innovation</p>
-          <p class="desc">SUPRINNO makes government support for business R&amp;D and innovation comparable across countries. I was responsible for the European Commission and the Netherlands. For the EU, I collected 9,859 funding topics, kept the 3,926 on R&amp;D and innovation, and used rules and language models to classify them following the Frascati and Oslo Manuals. My charts were presented to national delegates at the NESTI Working Party.</p>
-          <p class="links"><a href="https://www.oecd.org/en/publications/oecd-framework-for-mapping-and-quantifying-government-support-for-business-innovation_f30547e7-en.html">The OECD framework behind it</a></p>
-        </article>
-        <article class="project">
-          <h3>Picking winners or funding everyone?</h3>
-          <p class="meta">Research proposal</p>
-          <p class="desc">Do R&amp;D grants or tax credits lead to better innovation? I propose a way to compare them in France, measuring quality with the citations that patents receive.</p>
-          <!-- This link shows up by itself once research-proposal.pdf is in the repository -->
-          <p class="links"><a href="research-proposal.pdf" data-if-exists hidden>Read the proposal (PDF)</a></p>
         </article>
 
       </section>
@@ -309,9 +316,10 @@
         <div class="skills">
           <h2>Master's courses</h2>
           <dl>
-            <dt>Economics</dt><dd>Labour Economics, Economics of AI, Industrial Organisation, Econometrics of Competition, Competition Policy, Public Economics</dd>
-            <dt>Econometrics</dt><dd>Applied Econometrics (difference-in-differences, instrumental variables, regression discontinuity, event studies), Machine Learning for Causal Inference, Machine Learning for Econometrics</dd>
-            <dt>Data science</dt><dd>Statistical Learning, Natural Language Processing, Social Network Analysis, Fairness and Privacy in Machine Learning</dd>
+            <dt>Economics</dt><dd>Economics of AI, Labour Economics, Industrial Organisation, Econometrics of Competition, Competition Policy, Public Economics, Microeconomics</dd>
+            <dt>Econometrics</dt><dd>Applied Econometrics I (OLS, instrumental variables, difference-in-differences) and II (randomised experiments, regression discontinuity, fixed effects, event studies, matching, synthetic control), Machine Learning for Causal Inference, Machine Learning for Econometrics</dd>
+            <dt>Statistics and machine learning</dt><dd>Statistical Learning, Applied Statistical Learning, Natural Language Processing, Fairness and Privacy in Machine Learning, Social Network Analysis, Mathematics and Statistics</dd>
+            <dt>Data and programming</dt><dd>Data Analysis in Economics (APIs, web scraping, data visualisation), Programming (Python and R)</dd>
           </dl>
         </div>
         <div class="skills">
@@ -320,6 +328,46 @@
             <dt>Tools</dt><dd>Python, R, SQL, Stata, Git</dd>
             <dt>Languages</dt><dd>Spanish (native), English (C2), French (C1)</dd>
           </dl>
+        </div>
+      </section>
+
+      <!-- Work by other people -->
+      <section class="block two-col likes">
+        <div>
+          <h2>Some projects I find inspiring</h2>
+          <ul>
+            <li>
+              <a href="https://www.oecd.org/en/networks/research-and-innovation-careers-observatory.html">ReICO, OECD and European Commission</a>
+              <p>How researchers train, where they work and how they move, in more than 50 countries.</p>
+            </li>
+            <li>
+              <a href="https://www.oecd.org/en/data/dashboards/skills-for-jobs.html">Skills for Jobs, OECD</a>
+              <p>Which skills are in shortage and which are in surplus, in more than 30 countries.</p>
+            </li>
+            <li>
+              <a href="https://pulse.linkedin.com/">LinkedIn Economic Graph</a>
+              <p>Who gets hired, month by month, and which skills are growing fastest.</p>
+            </li>
+            <li>
+              <a href="https://www.oecd.org/content/dam/oecd/en/publications/reports/2024/09/how-do-governments-direct-support-for-innovation_0203e501/c1d93d1c-en.pdf">MABIS, OECD</a>
+              <p>How governments support business innovation, and how much R&amp;D each euro brings. SUPRINNO is part of it.</p>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h2>Papers I find inspiring</h2>
+          <ul>
+            <li>
+              <a href="https://ai.google/static/documents/AI-in-Science.pdf">AI in Science: Early Insights</a>
+              <p class="meta">Codreanu, Imas, Mateos-Garcia et al., Google and Google DeepMind, 2026</p>
+              <p>How scientists really use AI, from their interactions with Gemini and a survey of 637 researchers. Almost half say it pushes them towards safer questions.</p>
+            </li>
+            <li>
+              <a href="https://arxiv.org/abs/2612.29231">How Students Adapt to Technological Change</a>
+              <p class="meta">del Rio-Chanona et al., Google DeepMind, 2026</p>
+              <p>Since 2022, 15-year-olds in 59 countries and territories have moved away from the careers most exposed to AI. University applications seem to be following.</p>
+            </li>
+          </ul>
         </div>
       </section>
 
